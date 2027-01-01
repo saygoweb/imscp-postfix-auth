@@ -1,0 +1,24 @@
+name: Test
+
+# Runs the tests on an installed server, booted from the CI image that
+# saygoweb/serverplane publishes; see that repository's
+# .github/workflows/plugin-test.yml. Locally, the same run is
+#
+#   ../serverplane/docker/ci/plugin-test.sh .. imscp-postfix-auth -- 'cd test/backend && perl all.t'
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  test:
+    uses: saygoweb/serverplane/.github/workflows/plugin-test.yml@main
+    with:
+      test: cd test/backend && perl all.t
